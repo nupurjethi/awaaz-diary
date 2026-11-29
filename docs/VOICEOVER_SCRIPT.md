@@ -4,19 +4,19 @@ The video **Awaaz_Diary_Demo_silent.mp4** has no sound. Read each line during it
 
 | Time | On screen | Say this |
 |---|---|---|
-| 0:00 – 0:07 | Title card | "Hi, we're Nupur and Atul. This is Awaaz Diary: speak the visit, it's filed." |
-| 0:07 – 0:22 | The problem | "India has close to ten lakh ASHA workers. After every home visit, she writes everything into paper registers, and the same data is typed in again later. A danger sign can sit in a register for days." |
-| 0:22 – 0:35 | The idea | "Awaaz Diary lets her speak the visit instead. One big button, in her own language: Hindi, Odia, English, or a mix. No typing, no forms." |
+| 0:00 – 0:07 | Title card | "Hi, we're Nupur and Vaibhav. This is Awaaz Diary: speak the visit, it's saved." |
+| 0:07 – 0:22 | The problem | "India has about ten lakh village health workers, called ASHAs. After every home visit, she writes everything on paper, and the same details are typed into a computer again later. If a mother or baby is in danger, that warning can sit on paper for days." |
+| 0:22 – 0:35 | The idea | "Awaaz Diary lets her speak instead of write. One big button, in her own language: Hindi, Odia, English, or a mix. No typing, no forms." |
 | 0:35 – 0:43 | Step 1: speak | "She just describes the visit, the way she'd tell her ANM. The words appear live as she talks." |
-| 0:43 – 0:52 | Step 2: confirm | "It picks out the name, village, months, BP and medicine, and turns 'agle hafte' into a real date. Then it reads it back and asks: sahi hai?" |
+| 0:43 – 0:52 | Step 2: confirm | "It fills in the name, village, BP and medicine by itself, and turns 'agle hafte' into a real date. Then it reads it back and asks: sahi hai?" |
 | 0:52 – 1:02 | Step 3: correct | "If something's wrong, she just says it: BP 120 by 80. Only that field changes, and numbers are always read back, because a misheard number is the riskiest mistake." |
-| 1:02 – 1:07 | Saved | "She says haan. Save ho gaya. Filed the same day." |
-| 1:07 – 1:32 | Danger signs | "Now a newborn visit, in Hindi mixed with English. The baby isn't feeding and has a fever. Those are danger signs, so the app flags them in red, warns her out loud, and gives her a one-tap call to her ANM. A risk that would have waited on paper is raised the same minute." |
+| 1:02 – 1:07 | Saved | "She says haan. Save ho gaya. Saved the same day." |
+| 1:07 – 1:32 | Danger signs | "Now a newborn visit, in Hindi mixed with English. The baby isn't feeding and has a fever. Those are danger signs, so the app shows a red alert, warns her out loud, and lets her call her supervisor with one tap. A danger that would have waited on paper is raised in a minute." |
 | 1:32 – 1:57 | Noise and accents | "Field visits are noisy. When the app isn't sure, it doesn't guess. It asks: was the name Sunita or Sumita? She taps or answers by voice. It also asks for the missing follow-up date. Never more than two questions." |
-| 1:57 – 2:15 | Her week | "All her visits are in one place. She can filter follow-ups that are due and danger cases, and her weekly report builds itself, ready to share with her ANM on WhatsApp." |
-| 2:15 – 2:26 | Offline and languages | "It works without internet and syncs later, and the whole app switches to Odia or English with one tap." |
-| 2:26 – 2:41 | Why government can adopt it | "It runs on phones ASHAs already have, needs no secret keys, and it's open source. Next, we plug into Bhashini, the government's own speech platform, and send records into the existing RCH system, so there's no double entry." |
-| 2:41 – 2:46 | End card | "Awaaz Diary. Speak the visit, it's filed." |
+| 1:57 – 2:15 | Her week | "All her visits are in one place. She can see who to visit next and who is in danger, and her weekly report makes itself, ready to send on WhatsApp." |
+| 2:15 – 2:26 | Offline and languages | "It works without internet and sends later, and the whole app switches to Odia or English with one tap." |
+| 2:26 – 2:41 | Why the government can use it | "It runs on phones health workers already have, and it's free and open for anyone to use. Next, we connect it to Bhashini, the government's own language tool, and to the state's health records, so nothing is ever typed twice." |
+| 2:41 – 2:46 | End card | "Awaaz Diary. Speak the visit, it's saved." |
 
 ## How to add your voice (about 10 minutes)
 
