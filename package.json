@@ -1,0 +1,11 @@
+{
+  "name": "awaaz-diary",
+  "version": "1.0.0",
+  "description": "Voice-first visit diary for ASHA workers. Build for Bharat 2026 (Scaler x Wispr Flow).",
+  "private": true,
+  "scripts": {
+    "test": "node tests/parser.test.js",
+    "start": "npx --yes serve -l 8080 ."
+  },
+  "license": "MIT"
+}

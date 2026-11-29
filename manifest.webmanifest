@@ -1,0 +1,12 @@
+{
+  "name": "Awaaz Diary · आवाज़ डायरी",
+  "short_name": "Awaaz Diary",
+  "description": "Voice-first visit diary for ASHA workers",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6FA",
+  "theme_color": "#0B3A75",
+  "lang": "hi",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

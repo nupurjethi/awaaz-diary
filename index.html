@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B3A75">
+  <meta name="description" content="Awaaz Diary: a voice-first visit diary for ASHA workers. Speak the visit, confirm it, done.">
+  <title>Awaaz Diary · आवाज़ डायरी</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="tricolour" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1 data-t="appName">आवाज़ डायरी</h1>
+        <p data-t="tagline">आशा दीदी की बोलने वाली डायरी</p>
+      </div>
+    </div>
+    <label class="lang-chip">
+      <span class="sr-only" data-t="language">भाषा</span>
+      <select id="langSelect" aria-label="Language">
+        <option value="hi">हिंदी</option>
+        <option value="or">ଓଡ଼ିଆ</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </header>
+
+  <div id="offlineBanner" class="offline-banner" hidden></div>
+
+  <main id="app">
+    <!-- HOME -->
+    <section id="screen-home" class="screen active" aria-labelledby="greetLine">
+      <h2 id="greetLine" class="greet"></h2>
+      <div class="stats">
+        <div class="stat"><strong id="statToday">0</strong><span data-t="todayVisits">आज की विज़िट</span></div>
+        <div class="stat due"><strong id="statDue">0</strong><span data-t="followupsDue">इस हफ्ते जाना है</span></div>
+        <div class="stat danger"><strong id="statDanger">0</strong><span data-t="dangerCases">खतरे वाले केस</span></div>
+      </div>
+
+      <button id="micBtn" class="mic-btn" type="button">
+        <span class="mic-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="64" height="64"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V5a4 4 0 1 0-8 0v6a4 4 0 0 0 4 4Zm7-4a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V21H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-3.08A7 7 0 0 0 19 11Z"/></svg>
+        </span>
+        <span class="mic-label" data-t="tapToSpeak">दबाइए और बोलिए</span>
+        <span class="mic-hint" data-t="tapHint">विज़िट के बारे में अपनी भाषा में बोलिए</span>
+      </button>
+      <p id="noMicNote" class="note warn" hidden></p>
+
+      <div class="card demo-card">
+        <h3 data-t="demoTitle">डेमो: बिना माइक के आज़माएँ</h3>
+        <div class="demo-buttons">
+          <button type="button" class="btn ghost" data-demo="clean" data-t="demoClean">साफ़ हिंदी</button>
+          <button type="button" class="btn ghost" data-demo="mix" data-t="demoMix">हिंदी-अंग्रेज़ी मिक्स</button>
+          <button type="button" class="btn ghost" data-demo="noisy" data-t="demoNoisy">शोर वाली आवाज़</button>
+        </div>
+        <details class="type-box">
+          <summary data-t="typeInstead">बोल नहीं पा रहीं? लिखकर डालें</summary>
+          <textarea id="typeInput" rows="3" placeholder="Sunita ke ghar gayi, 8 mahine ki garbhwati, BP 110/70…"></textarea>
+          <button id="typeSubmit" type="button" class="btn primary" data-t="typeSubmit">आगे बढ़ें</button>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONFIRM -->
+    <section id="screen-confirm" class="screen" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle" data-t="checkTitle">क्या यह सही है?</h2>
+      <div id="dangerAlert" class="danger-alert" hidden>
+        <strong data-t="dangerTitle">खतरे का संकेत</strong>
+        <p id="dangerList"></p>
+        <a id="callAnmBtn" class="btn danger-btn" href="#">📞 <span data-t="callAnm">ए.एन.एम. को कॉल करें</span></a>
+      </div>
+      <div id="question" class="question" hidden>
+        <p id="questionText"></p>
+        <div id="questionOptions" class="options"></div>
+        <button type="button" class="btn ghost" id="answerByVoice">🎤 <span data-t="speakAnswer">बोलकर जवाब दें</span></button>
+      </div>
+      <dl id="recordFields" class="fields"></dl>
+      <details class="transcript"><summary>📝 <span data-t="heard">जो सुना</span></summary><p id="transcriptText"></p></details>
+      <div id="fixBox" class="question" hidden>
+        <p data-t="whatChange">क्या बदलना है? बोलिए।</p>
+        <textarea id="fixInput" rows="2" placeholder="BP 120/80 hai"></textarea>
+        <button id="fixSubmit" type="button" class="btn primary" data-t="typeSubmit">आगे बढ़ें</button>
+      </div>
+      <div class="confirm-actions">
+        <button id="yesBtn" type="button" class="btn success big">✅ <span data-t="yes">हाँ, सही है</span></button>
+        <button id="noBtn" type="button" class="btn ghost big">✏️ <span data-t="no">नहीं, बदलना है</span></button>
+        <button id="voiceYesNo" type="button" class="btn ghost">🎤 <span data-t="speakAnswer">बोलकर जवाब दें</span></button>
+      </div>
+    </section>
+
+    <!-- VISITS -->
+    <section id="screen-visits" class="screen" aria-labelledby="visitsTitle">
+      <h2 id="visitsTitle" data-t="visitsTitle">मेरी विज़िट</h2>
+      <div class="filters" role="tablist">
+        <button type="button" class="chip active" data-filter="all" data-t="filterAll">सभी</button>
+        <button type="button" class="chip" data-filter="due" data-t="filterDue">जाना है</button>
+        <button type="button" class="chip" data-filter="danger" data-t="filterDanger">खतरा</button>
+      </div>
+      <ul id="visitList" class="visit-list"></ul>
+    </section>
+
+    <!-- SUMMARY -->
+    <section id="screen-summary" class="screen" aria-labelledby="summaryTitle">
+      <h2 id="summaryTitle" data-t="summaryTitle">हफ्ते की रिपोर्ट</h2>
+      <div id="summaryBody"></div>
+      <div class="summary-actions">
+        <a id="shareWa" class="btn success" target="_blank" rel="noopener">💬 <span data-t="shareWhatsapp">व्हाट्सऐप पर भेजें</span></a>
+        <button id="copySummary" type="button" class="btn ghost">📋 <span data-t="copy">कॉपी करें</span></button>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="screen-settings" class="screen" aria-labelledby="settingsTitle">
+      <h2 id="settingsTitle" data-t="settingsTitle">सेटिंग</h2>
+      <div class="card form">
+        <label><span data-t="language">भाषा</span>
+          <select id="langSelect2"><option value="hi">हिंदी</option><option value="or">ଓଡ଼ିଆ</option><option value="en">English</option></select>
+        </label>
+        <label><span data-t="ashaName">आपका नाम</span><input id="ashaName" type="text" autocomplete="off"></label>
+        <label><span data-t="anmName">ए.एन.एम. का नाम</span><input id="anmName" type="text" autocomplete="off"></label>
+        <label><span data-t="anmPhone">ए.एन.एम. का फ़ोन</span><input id="anmPhone" type="tel" inputmode="tel" autocomplete="off"></label>
+        <label class="switch"><input id="offlineToggle" type="checkbox"><span data-t="offlineMode">बिना इंटरनेट (टेस्ट)</span></label>
+        <button id="resetDemo" type="button" class="btn ghost" data-t="resetDemo">डेमो डेटा दोबारा भरें</button>
+      </div>
+      <p class="note" data-t="disclaimer"></p>
+    </section>
+  </main>
+
+  <!-- LISTENING OVERLAY -->
+  <div id="listenOverlay" class="overlay" hidden role="dialog" aria-modal="true" aria-live="polite">
+    <div class="overlay-inner">
+      <p id="listenStatus" class="listen-status" data-t="listening">सुन रही हूँ…</p>
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span id="noiseBadge" class="noise-badge" hidden data-t="noisyBadge">शोर ज़्यादा है</span>
+      <p id="liveTranscript" class="live-transcript"></p>
+      <button id="stopBtn" type="button" class="btn stop">⏹ <span data-t="stop">रुकिए</span></button>
+    </div>
+  </div>
+
+  <!-- CONSENT -->
+  <div id="consent" class="overlay light" hidden role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="overlay-inner card">
+      <h2 id="consentTitle" data-t="consentTitle">शुरू करने से पहले</h2>
+      <p data-t="consentBody"></p>
+      <div class="consent-langs">
+        <button type="button" class="chip" data-lang="hi">हिंदी</button>
+        <button type="button" class="chip" data-lang="or">ଓଡ଼ିଆ</button>
+        <button type="button" class="chip" data-lang="en">English</button>
+      </div>
+      <button id="consentOk" type="button" class="btn primary big" data-t="consentOk">समझ गई, शुरू करें</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <button type="button" data-nav="home" class="active"><span aria-hidden="true">🏠</span><span data-t="navHome">होम</span></button>
+    <button type="button" data-nav="visits"><span aria-hidden="true">📋</span><span data-t="navVisits">विज़िट</span></button>
+    <button type="button" data-nav="summary"><span aria-hidden="true">📊</span><span data-t="navSummary">रिपोर्ट</span></button>
+    <button type="button" data-nav="settings"><span aria-hidden="true">⚙️</span><span data-t="navSettings">सेटिंग</span></button>
+  </nav>
+
+  <script src="i18n.js"></script>
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
