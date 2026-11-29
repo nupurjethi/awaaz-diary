@@ -196,3 +196,5 @@ h3 { font-size: 1rem; margin: 0 0 10px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 
 #fixBox textarea { width: 100%; border: 2px solid #EBD99A; border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 1.05rem; }
+.share-btn { margin-top: 14px; }
+.form .btn + .btn { margin-top: 10px; }

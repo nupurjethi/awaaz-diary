@@ -3,6 +3,8 @@ window.AWAAZ_I18N = {
   hi: {
     speechLang: "hi-IN",
     heard: "जो सुना",
+    shareApp: "ऐप शेयर करें",
+    shareText: "आवाज़ डायरी: आशा दीदी की बोलने वाली डायरी। विज़िट बोलिए, रिकॉर्ड बन जाएगा। हिंदी, ओड़िया, अंग्रेज़ी।",
     appName: "आवाज़ डायरी",
     tagline: "आशा दीदी की बोलने वाली डायरी",
     greeting: "नमस्ते",
@@ -84,6 +86,8 @@ window.AWAAZ_I18N = {
   or: {
     speechLang: "or-IN",
     heard: "ଯାହା ଶୁଣିଲି",
+    shareApp: "ଆପ ସେୟାର କରନ୍ତୁ",
+    shareText: "ଆୱାଜ ଡାଏରୀ: ଆଶା ଦିଦିଙ୍କ କହୁଥିବା ଡାଏରୀ। ଭିଜିଟ କୁହନ୍ତୁ, ରେକର୍ଡ ତିଆରି।",
     appName: "ଆୱାଜ ଡାଏରୀ",
     tagline: "ଆଶା ଦିଦିଙ୍କ କହୁଥିବା ଡାଏରୀ",
     greeting: "ନମସ୍କାର",
@@ -165,6 +169,8 @@ window.AWAAZ_I18N = {
   en: {
     speechLang: "en-IN",
     heard: "What I heard",
+    shareApp: "Share app",
+    shareText: "Awaaz Diary: a voice-first visit diary for India's ASHA workers. Speak the visit, it's filed. Hindi, Odia, English.",
     appName: "Awaaz Diary",
     tagline: "The talking diary for ASHA workers",
     greeting: "Namaste",

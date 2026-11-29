@@ -493,6 +493,16 @@
     toast(`✅ ${pending.length}`);
   }
 
+  // ---------------- share the app ----------------
+  const APP_URL = "https://nupurjethi.github.io/awaaz-diary/";
+  async function shareApp() {
+    const L = t(), data = { title: L.appName, text: L.shareText, url: APP_URL };
+    if (navigator.share) {
+      try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    window.open("https://wa.me/?text=" + encodeURIComponent(L.shareText + "\n" + APP_URL), "_blank", "noopener");
+  }
+
   // ---------------- utils ----------------
   function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
@@ -543,6 +553,8 @@
     $("#anmName").oninput = (e) => { state.settings.anmName = e.target.value; save(); };
     $("#anmPhone").oninput = (e) => { state.settings.anmPhone = e.target.value; save(); };
     $("#offlineToggle").onchange = (e) => { state.settings.offline = e.target.checked; save(); renderOffline(); syncNow(); };
+    $("#shareApp").onclick = shareApp;
+    $("#shareApp2").onclick = shareApp;
     $("#resetDemo").onclick = () => { state.visits = seedVisits(); save(); renderAll(); toast("✅"); };
 
     window.addEventListener("online", () => { renderOffline(); syncNow(); });

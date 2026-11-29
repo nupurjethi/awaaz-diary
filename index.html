@@ -8,6 +8,22 @@
   <title>Awaaz Diary · आवाज़ डायरी</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Awaaz Diary">
+  <!-- Link previews (WhatsApp, LinkedIn, X, Slack) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Awaaz Diary">
+  <meta property="og:title" content="Awaaz Diary: speak the visit, it's filed">
+  <meta property="og:description" content="A voice-first visit diary for India's ASHA workers. Speak a home visit in Hindi, Odia or English; confirm it by voice; danger signs reach the ANM the same minute.">
+  <meta property="og:url" content="https://nupurjethi.github.io/awaaz-diary/">
+  <meta property="og:image" content="https://nupurjethi.github.io/awaaz-diary/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Awaaz Diary: speak the visit, it's filed">
+  <meta name="twitter:description" content="Voice-first visit diary for India's ASHA workers. Hindi, Odia, English. Works offline.">
+  <meta name="twitter:image" content="https://nupurjethi.github.io/awaaz-diary/assets/og-image.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -52,6 +68,7 @@
       </button>
       <p id="noMicNote" class="note warn" hidden></p>
 
+      <button id="shareApp" type="button" class="btn ghost share-btn">📤 <span data-t="shareApp">ऐप शेयर करें</span></button>
       <div class="card demo-card">
         <h3 data-t="demoTitle">डेमो: बिना माइक के आज़माएँ</h3>
         <div class="demo-buttons">
@@ -126,6 +143,7 @@
         <label><span data-t="anmName">ए.एन.एम. का नाम</span><input id="anmName" type="text" autocomplete="off"></label>
         <label><span data-t="anmPhone">ए.एन.एम. का फ़ोन</span><input id="anmPhone" type="tel" inputmode="tel" autocomplete="off"></label>
         <label class="switch"><input id="offlineToggle" type="checkbox"><span data-t="offlineMode">बिना इंटरनेट (टेस्ट)</span></label>
+        <button id="shareApp2" type="button" class="btn primary">📤 <span data-t="shareApp">ऐप शेयर करें</span></button>
         <button id="resetDemo" type="button" class="btn ghost" data-t="resetDemo">डेमो डेटा दोबारा भरें</button>
       </div>
       <p class="note" data-t="disclaimer"></p>

@@ -4,6 +4,8 @@
 
 An ASHA worker taps one big button and describes a home visit in her own words, in Hindi, Odia, English or a mix. Awaaz Diary turns that into a structured visit record. It reads the record back for her to confirm by voice, flags danger signs with a one-tap call to her ANM, and builds a weekly report she can share on WhatsApp.
 
+**Live app:** https://nupurjethi.github.io/awaaz-diary/ (open in Chrome on Android, then ⋮ → Add to Home screen to install)
+
 Built for **Build for Bharat: India Runs on Voice** (Scaler × Wispr Flow), Healthcare track, by Nupur Jethi and Atul.
 
 > Hackathon prototype. Not an official Government of India app. It contains fake demo data only.
