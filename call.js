@@ -40,6 +40,8 @@
     return new Promise((resolve) => {
       if (!window.speechSynthesis) return setTimeout(resolve, Math.max(1500, text.length * 55));
       const v = voices.find((x) => x.lang === "hi-IN") || voices.find((x) => x.lang && x.lang.startsWith("hi"));
+      // No Hindi voice on this device: show the words long enough to read them.
+      if (!v) return setTimeout(resolve, Math.max(1800, text.length * 55));
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "hi-IN"; if (v) u.voice = v; u.rate = 0.95;
