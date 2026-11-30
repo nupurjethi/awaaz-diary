@@ -31,7 +31,7 @@ Built for **Build for Bharat: India Runs on Voice** (Scaler × Wispr Flow), Heal
 docker compose up --build
 ```
 
-Then open **http://localhost:8080** in Chrome. No secret keys, accounts or environment variables are needed.
+Then open **http://localhost:8080** in Chrome. No secret keys, accounts or environment variables are needed, and no `.env` file (see `.env.example`). The keypad-phone call version is at **http://localhost:8080/call.html**.
 
 You can also run it without Docker:
 
