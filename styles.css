@@ -198,3 +198,8 @@ h3 { font-size: 1rem; margin: 0 0 10px; }
 #fixBox textarea { width: 100%; border: 2px solid #EBD99A; border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 1.05rem; }
 .share-btn { margin-top: 14px; }
 .form .btn + .btn { margin-top: 10px; }
+.call-link { display:flex; align-items:center; gap:12px; margin-top:14px; padding:14px 16px; min-height:64px; background:#E6F4E3; border:2px solid var(--green); border-radius:14px; color:var(--ink); text-decoration:none; }
+.call-link > span:first-child { font-size:1.6rem; }
+.call-link b { display:block; color:var(--green-dark); }
+.call-link small { display:block; color:var(--muted); font-size:.82rem; }
+.call-link > span:last-child { margin-left:auto; font-size:1.6rem; color:var(--green-dark); }

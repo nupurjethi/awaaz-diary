@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B3A75">
+  <title>Awaaz Diary · Call version (keypad phones)</title>
+  <meta name="description" content="Awaaz Diary works on any phone: ASHAs with a keypad phone call a free number, speak the visit and press 1 to confirm.">
+  <meta property="og:title" content="Awaaz Diary works on any phone">
+  <meta property="og:description" content="No smartphone? Call, speak the visit, press 1 to confirm. Danger alerts still reach the supervisor by SMS.">
+  <meta property="og:image" content="https://nupurjethi.github.io/awaaz-diary/assets/og-image.png">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <style>
+    :root { --navy:#0B3A75; --saffron:#F28C28; --green:#138808; --red:#C62828; --ink:#1B2430; --muted:#5A6472; --bg:#F4F6FA; --line:#D9DFE7; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Noto Sans","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+    .tri { display:flex; height:6px; } .tri span { flex:1; } .tri span:nth-child(1){background:var(--saffron)} .tri span:nth-child(2){background:#fff} .tri span:nth-child(3){background:var(--green)}
+    header { background:var(--navy); color:#fff; padding:12px 16px; display:flex; align-items:center; gap:10px; }
+    header img { width:36px; height:36px; border-radius:8px; background:#fff; }
+    header h1 { font-size:1.05rem; margin:0; } header p { margin:0; font-size:.8rem; opacity:.85; }
+    header a { margin-left:auto; color:#fff; font-weight:700; text-decoration:none; border:2px solid rgba(255,255,255,.6); border-radius:999px; padding:8px 14px; font-size:.85rem; white-space:nowrap; }
+    main { max-width:980px; margin:0 auto; padding:16px; display:grid; gap:18px; grid-template-columns: 1fr; }
+    @media (min-width: 820px) { main { grid-template-columns: 340px 1fr; align-items:start; } }
+    .intro { grid-column: 1 / -1; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+    .intro h2 { margin:0 0 4px; color:var(--navy); font-size:1.25rem; }
+    .intro p { margin:0; color:var(--muted); }
+
+    /* keypad phone */
+    .phone { width:300px; margin:0 auto; background:#20242c; border-radius:36px 36px 46px 46px; padding:22px 20px 26px; box-shadow:0 18px 40px rgba(0,0,0,.25); }
+    .speaker { width:70px; height:6px; border-radius:6px; background:#3a3f49; margin:0 auto 14px; }
+    .screen { background:#DCE8D2; border:4px solid #0f1217; border-radius:8px; height:210px; padding:10px; font-family:"Courier New",ui-monospace,monospace; color:#16301a; font-size:14px; line-height:1.35; overflow:hidden; display:flex; flex-direction:column; }
+    .screen .bar { display:flex; justify-content:space-between; font-size:11px; border-bottom:1px solid #9fb595; padding-bottom:4px; margin-bottom:6px; }
+    .screen .main { flex:1; overflow:hidden; white-space:pre-wrap; }
+    .screen .hint { font-size:12px; border-top:1px solid #9fb595; padding-top:4px; }
+    .keys { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
+    .keys button { height:46px; border-radius:14px; border:0; background:#3a3f49; color:#fff; font-size:20px; font-weight:700; cursor:pointer; }
+    .keys button:active, .keys button.pressed { background:var(--saffron); }
+    .keys .call { background:var(--green); font-size:16px; } .keys .end { background:var(--red); font-size:16px; }
+    .keys small { display:block; font-size:9px; font-weight:400; opacity:.7; margin-top:-2px; }
+
+    .side { display:grid; gap:14px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+    .card h3 { margin:0 0 10px; color:var(--navy); font-size:1rem; }
+    ol.steps { margin:0; padding:0; list-style:none; display:grid; gap:8px; }
+    ol.steps li { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border-radius:10px; color:var(--muted); }
+    ol.steps li b { display:inline-grid; place-items:center; min-width:26px; height:26px; border-radius:50%; background:#E8EEF7; color:var(--navy); font-size:.85rem; }
+    ol.steps li.on { background:#FFF1E3; color:var(--ink); font-weight:600; } ol.steps li.on b { background:var(--saffron); color:#fff; }
+    ol.steps li.done b { background:var(--green); color:#fff; }
+    .caption { font-size:1.05rem; min-height:54px; }
+    .caption .who { font-size:.75rem; font-weight:700; color:var(--saffron); text-transform:uppercase; letter-spacing:.04em; }
+    .anm { display:none; } .anm.show { display:block; border-color:var(--red); background:#FDECEC; }
+    .anm .sms { background:#fff; border-radius:10px; padding:10px 12px; border:1px solid #f3c6c6; font-size:.95rem; }
+    .controls { display:flex; gap:10px; flex-wrap:wrap; }
+    .btn { min-height:50px; padding:0 16px; border-radius:12px; border:2px solid var(--navy); background:#fff; color:var(--navy); font-weight:700; cursor:pointer; font-size:.95rem; }
+    .btn.primary { background:var(--navy); color:#fff; }
+    .note { font-size:.8rem; color:var(--muted); grid-column:1 / -1; text-align:center; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="tri"><span></span><span></span><span></span></div>
+  <header>
+    <img src="assets/icon.svg" alt="">
+    <div><h1>Awaaz Diary · कॉल वर्शन</h1><p>बिना स्मार्टफोन के, एक फ़ोन कॉल से</p></div>
+    <a href="./">← ऐप</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>No smartphone? Just make a call. · स्मार्टफोन नहीं? बस कॉल कीजिए।</h2>
+      <p>ASHAs with a basic keypad phone call a free number, speak the visit, and press <b>1</b> to confirm. No internet, no screen reading. The visit is saved in the same records as the app, and danger alerts still reach the supervisor by SMS. <i>This page simulates the call so you can try it.</i></p>
+    </section>
+
+    <div>
+      <div class="phone" aria-label="Keypad phone simulator">
+        <div class="speaker"></div>
+        <div class="screen" aria-live="polite">
+          <div class="bar"><span id="sig">▂▄▆ 2G</span><span id="clock">10:42</span></div>
+          <div class="main" id="screenMain"></div>
+          <div class="hint" id="screenHint"></div>
+        </div>
+        <div class="keys" id="keys">
+          <button class="call" data-k="call" aria-label="Call">📞<small>CALL</small></button>
+          <button data-k="up" aria-label="Up">▲</button>
+          <button class="end" data-k="end" aria-label="End call">✕<small>END</small></button>
+          <button data-k="1">1</button><button data-k="2">2<small>ABC</small></button><button data-k="3">3<small>DEF</small></button>
+          <button data-k="4">4<small>GHI</small></button><button data-k="5">5<small>JKL</small></button><button data-k="6">6<small>MNO</small></button>
+          <button data-k="7">7<small>PQRS</small></button><button data-k="8">8<small>TUV</small></button><button data-k="9">9<small>WXYZ</small></button>
+          <button data-k="*">*</button><button data-k="0">0</button><button data-k="#">#</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <h3>What is happening · अभी क्या हो रहा है</h3>
+        <div class="caption" id="caption"><span class="who">Ready</span><br>Press the green 📞 button to call Awaaz Diary.</div>
+      </div>
+      <div class="card">
+        <h3>How the call works</h3>
+        <ol class="steps" id="steps">
+          <li data-s="1"><b>1</b><span>She calls a free number. Her phone number tells us who she is.</span></li>
+          <li data-s="2"><b>2</b><span>A voice greets her in her language.</span></li>
+          <li data-s="3"><b>3</b><span>She speaks the visit, just like in the app.</span></li>
+          <li data-s="4"><b>4</b><span>It reads it back: press 1 for yes, 2 to change.</span></li>
+          <li data-s="5"><b>5</b><span>Saved. She gets an SMS. Danger? Her supervisor gets an SMS too.</span></li>
+        </ol>
+      </div>
+      <div class="card anm" id="anmCard">
+        <h3>📱 Supervisor's phone (ANM) · SMS</h3>
+        <div class="sms" id="anmSms"></div>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="demoBtn" hidden>🗣 Play her sample visit (no mic needed)</button>
+        <button class="btn" id="micBtn" hidden>🎤 Speak with your mic</button>
+      </div>
+    </div>
+    <p class="note">Simulation for the Build for Bharat hackathon. In production this runs on a toll-free phone line with Bhashini speech recognition. Not an official Government of India service. Fake data only.</p>
+  </main>
+
+  <script src="parser.js"></script>
+  <script src="call.js"></script>
+</body>
+</html>

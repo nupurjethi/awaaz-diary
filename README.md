@@ -19,6 +19,12 @@ Built for **Build for Bharat: India Runs on Voice** (Scaler × Wispr Flow), Heal
 <img src="docs/screenshots/06_noisy_question.jpg" width="200" alt="Clarifying question">
 </p>
 
+## Works on every phone
+
+- **Smartphone:** use the app, which is the live link above, installable on Android.
+- **Keypad phone:** use the **call version**. She calls a free number, speaks the visit, hears it read back and presses **1** to confirm, or **2** to change it. Danger alerts still reach the ANM by SMS, and she gets an SMS confirmation. A voice call needs no internet and no screen reading.
+- **Try the call simulator:** https://nupurjethi.github.io/awaaz-diary/call.html (`call.html` + `call.js`). It uses the same `parser.js` as the app. In production this runs on a toll-free phone line with Bhashini speech recognition.
+
 ## Run it with one command
 
 ```bash
